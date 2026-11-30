@@ -1,212 +1,166 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Main Hun Na | Video Editor</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090a10;color:#f5f5fa;font-family:Arial,sans-serif;padding:16px}
-header{padding:15px 0;border-bottom:1px solid #30303b;font-size:22px;font-weight:bold}
-.box{background:#171725;border:1px solid #343445;border-radius:18px;padding:20px;margin-top:18px}
-h2{font-size:22px}
-p{color:#aaa}
-button{background:#7352f5;color:white;border:0;padding:13px;border-radius:12px;font-weight:bold;margin-top:10px;width:100%;font-size:16px}
-input,select{width:100%;padding:12px;border-radius:10px;margin-top:8px;background:#10111a;color:white;border:1px solid #444}
-video{width:100%;margin-top:15px;background:black;border-radius:12px}
-label{display:block;margin-top:16px}
-#overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;font-size:25px;font-weight:bold;text-shadow:2px 2px 4px black;text-align:center;width:90%;pointer-events:none}
-.preview{position:relative}
-small{color:#aaa}
-</style>
-</head>
-<body>
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Video Editor Pro</title><style>
+:root{--bg:#fff;--sf:#f1f2f6;--tx:#14161c;--ac:#6d28d9;--bd:#d4d7df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1015;--sf:#1a1d26;--tx:#e6e8ee;--bd:#2d323f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1015;--sf:#1a1d26;--tx:#e6e8ee;--bd:#2d323f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--sf)}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+#stage{display:flex;justify-content:center;background:#000;padding:6px}#cv{max-width:100%;max-height:44vh}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 12px}
+#tl{display:flex;height:44px;margin:0 12px;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.cl{background:var(--ac);opacity:.5;color:#fff;font-size:11px;padding:4px;overflow:hidden;white-space:nowrap;border-right:2px solid var(--bg);cursor:pointer}.cl.on{opacity:1}
+.tab{display:none;padding:6px 12px}.tab.on{display:block}.tab.on+*{}
+label.s{display:grid;grid-template-columns:96px 1fr 42px;gap:6px;align-items:center;margin:3px 0}
+input[type=range]{width:100%;padding:0}input[type=color]{padding:0;height:32px}
+.li{display:flex;gap:6px;margin:3px 0}.li input{flex:1}small{opacity:.7}
+</style></head><body>
+<header><b>🎬 Video Editor Pro</b><button id=th>🌓</button></header>
+<div id=stage><canvas id=cv width=720 height=1280></canvas></div>
+<div class=row><button id=pp class=p>▶</button><input id=seek type=range min=0 max=1 step=.01 value=0 style="flex:1;min-width:120px"><span id=tt>0:00</span><button id=un>↶</button><button id=re>↷</button></div>
+<div id=tl></div><div class=row id=tabs></div>
 
-<header>✨ Main Hun Na — Video Editor</header>
+<div class=tab id=t0>
+<input id=file type=file accept="video/*,image/*" multiple>
+<div class=row style="padding:6px 0"><button id=split>✂ Split</button><button id=dup>Duplicate</button><button id=frz>❄ Freeze</button><button id=del>🗑</button><button id=lf>←</button><button id=rt>→</button></div>
+<label class=s>Trim start<input id=ts type=range><span id=tsv></span></label>
+<label class=s>Trim end<input id=te type=range><span id=tev></span></label>
+<div id=m0></div><small>Saare clips automatically merge hokar chalte hain.</small></div>
 
-<div class="box">
-<h2>📁 Upload Video</h2>
-<input type="file" id="file" accept="video/*">
-<div class="preview">
-<video id="video" controls playsinline></video>
-<div id="overlay"></div>
-</div>
-</div>
+<div class=tab id=t1><div id=m1></div>
+<div class=row style="padding:4px 0"><label><input type=checkbox id=flip> Flip</label><label><input type=checkbox id=fill> Crop-fill</label>
+<select id=ar><option>9:16</option><option>16:9</option><option>1:1</option><option>4:5</option></select>
+<select id=tr><option value="">Transition: none</option><option value=fade>Fade</option><option value=slide>Slide</option><option value=zoom>Zoom</option><option value=glitch>Glitch</option></select></div></div>
 
-<div class="box">
-<h2>✂️ Trim Video</h2>
+<div class=tab id=t2><div id=m2></div>
+<div class=row style="padding:4px 0"><label><input type=checkbox id=nr> Noise filter</label><label><input type=checkbox id=pit> Speed ke saath pitch badle (voice changer)</label></div>
+<div class=row style="padding:4px 0">🎵 Music <input id=mf type=file accept="audio/*"></div>
+<label class=s>Music vol<input id=mv type=range min=0 max=1 step=.05 value=.5><span></span></label>
+<div class=row style="padding:4px 0"><button id=vo>🎙 Voiceover record</button><small>Playhead se record hoga</small></div></div>
 
-<label>Start time (seconds)
-<input type="number" id="start" min="0" value="0" step="0.1">
-</label>
+<div class=tab id=t3>
+<div class=li><input id=tx placeholder="Text likho (Hindi bhi)"><input id=tc type=color value="#ffffff" style="flex:0 0 44px"></div>
+<div class=row style="padding:4px 0"><select id=tf><option>Arial</option><option>Impact</option><option>Georgia</option><option>Courier New</option><option>Noto Sans Devanagari</option></select>
+<select id=ta><option value=none>No anim</option><option value=fade>Fade</option><option value=pop>Pop</option><option value=slide>Slide up</option><option value=type>Typewriter</option></select>
+<label><input type=checkbox id=tb checked> Bold</label></div>
+<label class=s>Size<input id=tsz type=range min=20 max=150 value=60><span></span></label>
+<label class=s>Position ↕<input id=ty type=range min=5 max=95 value=50><span></span></label>
+<label class=s>Duration (s)<input id=td type=range min=1 max=20 value=3><span></span></label>
+<div class=row style="padding:4px 0"><button id=addt class=p>+ Text (playhead par)</button></div>
+<div class=row style="padding:4px 0" id=stk></div>
+<div class=row style="padding:4px 0"><select id=cl><option value=hi-IN>Hindi</option><option value=en-IN>English</option><option value=mr-IN>Marathi</option><option value=ta-IN>Tamil</option></select><button id=acap>🗣 Auto captions</button><button id=srt>SRT export</button></div>
+<div id=ll></div></div>
 
-<label>End time (seconds)
-<input type="number" id="end" min="0" value="0" step="0.1">
-</label>
+<div class=tab id=t4><div id=m4></div>
+<div class=row style="padding:4px 0">BG/Chroma bg <input type=color id=bgc value="#000000" style="width:44px"></div>
+<div class=row style="padding:4px 0" id=tpl></div>
+<small>Templates saare clips par filters + ratio lagate hain.</small></div>
 
-<small>Set the starting and ending time of your video.</small>
-</div>
-
-<div class="box">
-<h2>📝 Text Overlay</h2>
-<label>Enter text
-<input type="text" id="txt" placeholder="Write text on your video">
-</label>
-
-<label>Text color
-<select id="color">
-<option value="white">White</option>
-<option value="yellow">Yellow</option>
-<option value="red">Red</option>
-<option value="cyan">Cyan</option>
-</select>
-</label>
-</div>
-
-<div class="box">
-<h2>🎬 Export Video</h2>
-<p>Export the trimmed video with text overlay.</p>
-<button id="export">Export Video</button>
-<p id="status">Upload a video to begin.</p>
-<a id="download"></a>
-</div>
+<div class=tab id=t5>
+<div class=row style="padding:4px 0"><select id=res><option value=480>480p</option><option value=720 selected>720p</option><option value=1080>1080p</option></select>
+<select id=fps><option>24</option><option selected>30</option><option>60</option></select>
+<select id=br><option value=2>2 Mbps</option><option value=5 selected>5 Mbps</option><option value=10>10 Mbps</option></select>
+<select id=mode><option value=v>Video</option><option value=a>Sirf audio</option></select>
+<label><input type=checkbox id=wm> Watermark</label></div>
+<div class=row style="padding:4px 0"><button id=exp class=p>⬇ Export</button><button id=shr style="display:none">📤 Share</button><button id=sv>💾 Draft save</button><button id=ld>Draft load</button></div>
+<small id=st>Export real-time mein hota hai: video chalega aur record hoga. Tab band mat karna.</small></div>
+<video id=v playsinline style="display:none"></video>
 
 <script>
-const file=document.getElementById('file');
-const video=document.getElementById('video');
-const start=document.getElementById('start');
-const end=document.getElementById('end');
-const txt=document.getElementById('txt');
-const color=document.getElementById('color');
-const overlay=document.getElementById('overlay');
-const status=document.getElementById('status');
-const download=document.getElementById('download');
-
-file.onchange=()=>{
- const f=file.files[0];
- if(!f)return;
- video.src=URL.createObjectURL(f);
- video.onloadedmetadata=()=>{
-  start.value=0;
-  end.value=video.duration.toFixed(2);
-  end.max=video.duration;
-  start.max=video.duration;
-  status.textContent="Video loaded successfully.";
- };
-};
-
-function updateText(){
- overlay.textContent=txt.value;
- overlay.style.color=color.value;
-}
-txt.oninput=updateText;
-color.onchange=updateText;
-
-document.getElementById('export').onclick=async()=>{
- if(!video.src){
-  status.textContent="Please upload a video first.";
-  return;
- }
-
- let s=parseFloat(start.value)||0;
- let e=parseFloat(end.value)||video.duration;
-
- if(s<0||e<=s||e>video.duration){
-  status.textContent="Please enter valid start and end times.";
-  return;
- }
-
- if(!window.MediaRecorder){
-  status.textContent="Video export is not supported in this browser.";
-  return;
- }
-
- const canvas=document.createElement('canvas');
- canvas.width=video.videoWidth||1280;
- canvas.height=video.videoHeight||720;
- const ctx=canvas.getContext('2d');
-
- const stream=canvas.captureStream(30);
-
- try{
-  if(video.captureStream){
-   const audioStream=video.captureStream();
-   audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
-  }
- }catch(err){}
-
- let mime="video/webm";
- if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9")){
-  mime="video/webm;codecs=vp9";
- }else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8")){
-  mime="video/webm;codecs=vp8";
- }
-
- let recorder;
- try{
-  recorder=new MediaRecorder(stream,{mimeType:mime});
- }catch(err){
-  status.textContent="Your browser does not support this export format.";
-  return;
- }
-
- const chunks=[];
- recorder.ondataavailable=(ev)=>{
-  if(ev.data.size)chunks.push(ev.data);
- };
-
- recorder.onstop=()=>{
-  const blob=new Blob(chunks,{type:mime});
-  const url=URL.createObjectURL(blob);
-  download.href=url;
-  download.download="main-hun-na-video.webm";
-  download.textContent="⬇ Download Edited Video";
-  download.style.display="block";
-  download.style.marginTop="20px";
-  download.style.color="#b9a5ff";
-  status.textContent="Export complete!";
-  stream.getTracks().forEach(t=>t.stop());
- };
-
- status.textContent="Exporting video... please wait.";
- download.textContent="";
- video.pause();
- video.currentTime=s;
-
- await new Promise(resolve=>{
-  video.onseeked=resolve;
- });
-
- let running=true;
-
- function draw(){
-  if(!running)return;
-  ctx.drawImage(video,0,0,canvas.width,canvas.height);
-
-  if(txt.value.trim()){
-   const fontSize=Math.max(24,canvas.width*0.045);
-   ctx.font="bold "+fontSize+"px Arial";
-   ctx.textAlign="center";
-   ctx.textBaseline="middle";
-   ctx.fillStyle=color.value;
-   ctx.strokeStyle="black";
-   ctx.lineWidth=4;
-   ctx.strokeText(txt.value,canvas.width/2,canvas.height*0.85);
-   ctx.fillText(txt.value,canvas.width/2,canvas.height*0.85);
-  }
-  if(video.currentTime>=e){
-   running=false;
-   video.pause();
-   recorder.stop();
-   return;
-  }
-  requestAnimationFrame(draw);
- }
-
- recorder.start();
- video.play();
- draw();
-};
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),V=$('#v'),cv=$('#cv'),X=cv.getContext('2d');
+let S={clips:[],texts:[],caps:[],ar:'9:16'},sel=-1,ci=0,playing=false,imgT0=0,hist=[],fut=[],last=JSON.stringify(S),exporting=false,mrec,blobOut,vOff=0,uid=1;
+const imgs={},M=new Audio(),VO=new Audio();M.loop=true;
+const P={speed:['Speed',.25,4,.05,1],vol:['Volume',0,1,.05,1],zoom:['Zoom',.5,3,.05,1],rot:['Rotate',0,270,90,0],fi:['Fade in',0,3,.1,0],fo:['Fade out',0,3,.1,0],
+br:['Brightness',0,200,1,100],ct:['Contrast',0,200,1,100],sa:['Saturation',0,300,1,100],bl:['Blur',0,20,.5,0],hue:['Hue',0,360,1,0],gray:['B&W',0,100,1,0],sepia:['Sepia',0,100,1,0],vig:['Vignette',0,100,1,0],chroma:['Green screen',0,100,1,0]};
+const ins={};
+function mk(id,keys){const d=$(id);keys.forEach(k=>{const p=P[k],l=document.createElement('label');l.className='s';l.innerHTML=`${p[0]}<input type=range min=${p[1]} max=${p[2]} step=${p[3]} value=${p[4]}><span></span>`;const i=l.querySelector('input');ins[k]=i;i.oninput=()=>{const c=S.clips[sel];if(!c)return;c[k]=+i.value;l.lastChild.textContent=i.value};i.onchange=commit;d.append(l)})}
+mk('#m0',['vol']);mk('#m1',['speed','zoom','rot']);mk('#m2',['vol','fi','fo']);mk('#m4',['br','ct','sa','bl','hue','gray','sepia','vig','chroma']);
+// tabs
+['Clips','Edit','Audio','Text','Effects','Export'].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j==i))};$('#tabs').append(b)});$('#t0').classList.add('on');
+function commit(){hist.push(last);if(hist.length>60)hist.shift();last=JSON.stringify(S);fut=[];ui()}
+function restore(j){S=JSON.parse(j);last=j;sel=Math.min(sel,S.clips.length-1);ci=Math.min(ci,Math.max(0,S.clips.length-1));ui()}
+$('#un').onclick=()=>{if(hist.length){fut.push(last);restore(hist.pop())}};$('#re').onclick=()=>{if(fut.length){hist.push(last);restore(fut.pop())}};
+const cd=c=>(c.end-c.start)/c.speed,off=i=>S.clips.slice(0,i).reduce((a,c)=>a+cd(c),0),total=()=>off(S.clips.length);
+function tnow(){const c=S.clips[ci];if(!c)return 0;const l=c.type=='image'?(performance.now()-imgT0)/1000:(V.currentTime-c.start)/c.speed;return off(ci)+Math.max(0,l)}
+function load(i,l=0){ci=i;const c=S.clips[i];if(!c)return;if(c.type=='video'){if(V.dataset.u!==c.url){V.src=c.url;V.dataset.u=c.url}V.currentTime=c.start+l*c.speed}else imgT0=performance.now()-l*1000}
+function seek(t){let i=0;while(i<S.clips.length-1&&t>=off(i+1))i++;load(i,Math.max(0,t-off(i)));if(playing)syncA()}
+// audio graph
+let AC,vg,mg,og,dest,nrF;
+function initA(){if(AC)return;AC=new AudioContext();dest=AC.createMediaStreamDestination();vg=AC.createGain();mg=AC.createGain();og=AC.createGain();nrF=AC.createBiquadFilter();nrF.type='highpass';nrF.frequency.value=10;
+AC.createMediaElementSource(V).connect(nrF);nrF.connect(vg);AC.createMediaElementSource(M).connect(mg);AC.createMediaElementSource(VO).connect(og);[vg,mg,og].forEach(g=>{g.connect(AC.destination);g.connect(dest)})}
+function syncA(){const t=tnow();if(M.src&&M.duration){M.currentTime=t%M.duration;M.play()}if(VO.src&&t>=vOff){VO.currentTime=t-vOff;VO.play()}}
+function play(){if(!S.clips.length)return;initA();AC.resume();if(ci>=S.clips.length)load(0);playing=true;const c=S.clips[ci];if(c.type=='video')V.play();else imgT0=performance.now()-(tnow()-off(ci))*1000;syncA();$('#pp').textContent='⏸'}
+function pause(){playing=false;V.pause();M.pause();VO.pause();$('#pp').textContent='▶'}
+$('#pp').onclick=()=>playing?pause():(tnow()>=total()-.05&&seek(0),play());
+$('#seek').oninput=e=>seek(+e.target.value);
+// draw
+function drawT(o,t){const W=cv.width,H=cv.height,p=Math.min(1,(t-o.from)/.5),s=o.size*W/720;X.save();X.globalAlpha=o.anim=='fade'?p:1;X.font=`${o.bold?'bold ':''}${s}px ${o.font},sans-serif`;X.textAlign='center';X.textBaseline='middle';let tx=o.txt;if(o.anim=='type')tx=tx.slice(0,Math.ceil(tx.length*Math.min(1,(t-o.from))));let py=H*o.y/100;if(o.anim=='slide')py+=(1-p)*H*.1;X.translate(W/2,py);if(o.anim=='pop')X.scale(.5+.5*p,.5+.5*p);X.lineWidth=s/6;X.strokeStyle='#000';X.strokeText(tx,0,0);X.fillStyle=o.color;X.fillText(tx,0,0);X.restore()}
+function draw(){const W=cv.width,H=cv.height,c=S.clips[ci],t=tnow();X.globalCompositeOperation='source-over';X.filter='none';X.globalAlpha=1;X.fillStyle=$('#bgc').value;X.fillRect(0,0,W,H);
+if(c){const src=c.type=='video'?V:imgs[c.id],sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;
+if(sw){const l=t-off(ci),d=cd(c);let f=1;if(c.fi>0)f=Math.min(f,l/c.fi);if(c.fo>0)f=Math.min(f,(d-l)/c.fo);f=Math.max(0,Math.min(1,f));
+if(c.type=='video'){if(V.playbackRate!=c.speed)V.playbackRate=c.speed;V.preservesPitch=!$('#pit').checked;if(vg)vg.gain.value=c.vol*f}
+let z=c.zoom,tx=0,p=Math.min(1,l/.5),a=f;if(c.tr&&l<.5){if(c.tr=='fade')a*=p;if(c.tr=='slide')tx=(1-p)*W;if(c.tr=='zoom')z*=1.3-.3*p;if(c.tr=='glitch')tx=(Math.random()-.5)*40}
+const r=c.rot%180!=0,k=(c.fill?Math.max:Math.min)(W/(r?sh:sw),H/(r?sw:sh));
+X.save();X.globalAlpha=a;X.filter=`brightness(${c.br}%) contrast(${c.ct}%) saturate(${c.sa}%) blur(${c.bl}px) hue-rotate(${c.hue}deg) grayscale(${c.gray}%) sepia(${c.sepia}%)`;X.translate(W/2+tx,H/2);X.rotate(c.rot*Math.PI/180);X.scale(c.flip?-z:z,z);X.drawImage(src,-sw*k/2,-sh*k/2,sw*k,sh*k);X.restore();X.filter='none';
+if(c.chroma>0){const im=X.getImageData(0,0,W,H),d2=im.data,th=100-c.chroma;for(let i=0;i<d2.length;i+=4)if(d2[i+1]>d2[i]+th*.5&&d2[i+1]>d2[i+2]+th*.5)d2[i+3]=0;X.putImageData(im,0,0);X.globalCompositeOperation='destination-over';X.fillStyle=$('#bgc').value;X.fillRect(0,0,W,H);X.globalCompositeOperation='source-over'}
+if(c.vig>0){const g=X.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${c.vig/100})`);X.fillStyle=g;X.fillRect(0,0,W,H)}}}
+S.texts.forEach(o=>{if(t>=o.from&&t<=o.to)drawT(o,t)});
+S.caps.forEach(o=>{if(t>=o.from&&t<=o.to)drawT({txt:o.txt,from:o.from,size:34,y:88,color:'#fff',font:'Arial',anim:'none',bold:1},t)});
+if($('#wm').checked){X.globalAlpha=.5;X.fillStyle='#fff';X.font=`${W/28}px sans-serif`;X.textAlign='right';X.fillText('Video Editor Pro',W-12,H-12);X.globalAlpha=1}}
+function tick(){draw();const c=S.clips[ci],t=tnow();
+if(playing&&c){if(VO.src&&VO.paused&&!VO.ended&&t>=vOff)VO.play();const done=c.type=='image'?(performance.now()-imgT0)/1000>=cd(c):V.currentTime>=c.end-.04;
+if(done){if(ci<S.clips.length-1){load(ci+1);if(S.clips[ci].type=='video')V.play()}else{pause();if(exporting)finish()}}}
+if(mg){mg.gain.value=+$('#mv').value;nrF.frequency.value=$('#nr').checked?120:10}
+$('#seek').max=total()||1;if(document.activeElement!==$('#seek'))$('#seek').value=t;$('#tt').textContent=fmt(t)+' / '+fmt(total());requestAnimationFrame(tick)}
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+// clips
+$('#file').onchange=async e=>{for(const f of e.target.files){const url=URL.createObjectURL(f),id=uid++,img=f.type.startsWith('image');let dur=5;
+if(img){imgs[id]=new Image();imgs[id].src=url}else dur=await new Promise(r=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>r(v.duration);v.src=url});
+S.clips.push({id,name:f.name,url,type:img?'image':'video',dur,start:0,end:dur,speed:1,vol:1,zoom:1,rot:0,fi:0,fo:0,br:100,ct:100,sa:100,bl:0,hue:0,gray:0,sepia:0,vig:0,chroma:0,flip:0,fill:0,tr:''})}
+if(sel<0){sel=0;load(0)}e.target.value='';commit()};
+const C=()=>S.clips[sel];
+function nid(c){const n={...c,id:uid++};if(c.type=='image')imgs[n.id]=imgs[c.id];return n}
+$('#split').onclick=()=>{const c=C();if(!c)return;const t=tnow(),s=c.start+(t-off(sel))*c.speed;if(s<=c.start+.05||s>=c.end-.05)return;const n=nid(c);n.start=s;c.end=s;S.clips.splice(sel+1,0,n);commit()};
+$('#dup').onclick=()=>{if(C()){S.clips.splice(sel+1,0,nid(C()));commit()}};
+$('#del').onclick=()=>{if(C()){S.clips.splice(sel,1);sel=Math.min(sel,S.clips.length-1);ci=Math.max(0,sel);commit()}};
+$('#lf').onclick=()=>{if(sel>0){[S.clips[sel-1],S.clips[sel]]=[S.clips[sel],S.clips[sel-1]];sel--;commit()}};
+$('#rt').onclick=()=>{if(sel>=0&&sel<S.clips.length-1){[S.clips[sel+1],S.clips[sel]]=[S.clips[sel],S.clips[sel+1]];sel++;commit()}};
+$('#frz').onclick=()=>{const c=C();if(!c||c.type!='video')return;const t=tnow(),s=c.start+(t-off(sel))*c.speed;if(s<=c.start+.05||s>=c.end-.05)return;const k=document.createElement('canvas');k.width=V.videoWidth;k.height=V.videoHeight;k.getContext('2d').drawImage(V,0,0);const id=uid++;imgs[id]=new Image();imgs[id].src=k.toDataURL('image/jpeg',.9);const a=nid(c);a.start=s;c.end=s;S.clips.splice(sel+1,0,{...c,id,type:'image',url:imgs[id].src,dur:2,start:0,end:2,speed:1,fi:0,fo:0,tr:''},a);commit()};
+['ts','te'].forEach(k=>$('#'+k).oninput=e=>{const c=C();if(!c)return;const v=+e.target.value;if(k=='ts')c.start=Math.min(v,c.end-.1);else c.end=Math.max(v,c.start+.1);ui(1)});['ts','te'].forEach(k=>$('#'+k).onchange=commit);
+$('#flip').onchange=e=>{if(C()){C().flip=e.target.checked?1:0;commit()}};$('#fill').onchange=e=>{if(C()){C().fill=e.target.checked?1:0;commit()}};$('#tr').onchange=e=>{if(C()){C().tr=e.target.value;commit()}};
+$('#ar').onchange=e=>{S.ar=e.target.value;size();commit()};$('#res').onchange=size;
+function size(){const[w,h]=S.ar.split(':').map(Number),r=+$('#res').value;if(w<h){cv.width=r;cv.height=Math.round(r*h/w)}else{cv.height=r;cv.width=Math.round(r*w/h)}}
+function ui(light){const tl=$('#tl');if(!light){tl.innerHTML='';const tot=total()||1;S.clips.forEach((c,i)=>{const d=document.createElement('div');d.className='cl'+(i==sel?' on':'');d.style.flex=cd(c)/tot;d.textContent=c.name;d.onclick=()=>{sel=i;load(i);ui()};tl.append(d)});
+$('#ar').value=S.ar;size();$('#ll').innerHTML='';S.texts.forEach((o,i)=>row(o.txt,()=>{S.texts.splice(i,1);commit()}));S.caps.forEach((o,i)=>row('💬 ',()=>{S.caps.splice(i,1);commit()},o))}
+const c=C();if(!c)return;for(const k in ins){ins[k].value=c[k];ins[k].nextSibling.textContent=c[k]}
+$('#ts').max=$('#te').max=c.dur;$('#ts').step=$('#te').step=.05;$('#ts').value=c.start;$('#te').value=c.end;$('#tsv').textContent=c.start.toFixed(1);$('#tev').textContent=c.end.toFixed(1);$('#flip').checked=!!c.flip;$('#fill').checked=!!c.fill;$('#tr').value=c.tr||''}
+function row(txt,del,cap){const d=document.createElement('div');d.className='li';const i=document.createElement('input');i.value=cap?cap.txt:txt;if(cap)i.oninput=()=>cap.txt=i.value;else i.disabled=true;const b=document.createElement('button');b.textContent='✕';b.onclick=del;d.append(i,b);$('#ll').append(d)}
+// text
+function addT(txt,size,y){S.texts.push({txt,from:tnow(),to:tnow()+ +$('#td').value,size,y,color:$('#tc').value,font:$('#tf').value,anim:$('#ta').value,bold:$('#tb').checked});commit()}
+$('#addt').onclick=()=>{if($('#tx').value)addT($('#tx').value,+$('#tsz').value,+$('#ty').value)};
+'😂🔥❤️👍😱💀🎉✨👻🩸'.match(/\p{Extended_Pictographic}\uFE0F?/gu).forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>addT(e,120,50);$('#stk').append(b)});
+$('#acap').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert('Chrome use karo: yahan speech recognition nahi hai');if(window.rc){rc.stop();return}
+window.rc=new SR();rc.lang=$('#cl').value;rc.continuous=true;let from=tnow();rc.onresult=e=>{const r=e.results[e.results.length-1];if(r.isFinal){const to=tnow();S.caps.push({txt:r[0].transcript.trim(),from,to});from=to;ui()}};rc.onend=()=>{window.rc=null;$('#acap').textContent='🗣 Auto captions';commit()};rc.start();$('#acap').textContent='⏹ Stop captions';play()};
+const ts=t=>new Date(t*1000).toISOString().substr(11,12).replace('.',',');
+$('#srt').onclick=()=>dl(new Blob([S.caps.map((c,i)=>`${i+1}\n${ts(c.from)} --> ${ts(c.to)}\n${c.txt}\n`).join('\n')],{type:'text/plain'}),'captions.srt');
+function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()}
+// audio inputs
+$('#mf').onchange=e=>{const f=e.target.files[0];if(f){M.src=URL.createObjectURL(f);if(playing)syncA()}};
+let vr;$('#vo').onclick=async()=>{if(vr){vr.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[];vr=new MediaRecorder(st);vr.ondataavailable=e=>ch.push(e.data);vOff=tnow();vr.onstop=()=>{VO.src=URL.createObjectURL(new Blob(ch));st.getTracks().forEach(t=>t.stop());vr=null;$('#vo').textContent='🎙 Voiceover record';pause()};vr.start();$('#vo').textContent='⏹ Stop';VO.removeAttribute('src');play()}catch{alert('Mic permission chahiye')}};
+// templates
+const T={Cinematic:{ct:125,sa:90,vig:60,ar:'16:9'},'Reels Vibe':{sa:140,br:108,ar:'9:16'},Horror:{gray:40,ct:145,br:80,vig:85,sepia:25,ar:'9:16'},Vintage:{sepia:70,vig:50,ct:110},'B&W':{gray:100,ct:120},Glitch:{tr:'glitch',sa:150,hue:20}};
+Object.keys(T).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{const{ar,...r}=T[n];S.clips.forEach(c=>Object.assign(c,r));if(ar)S.ar=ar;commit()};$('#tpl').append(b)});
+// export
+$('#exp').onclick=()=>{if(!S.clips.length)return alert('Pehle clip add karo');size();initA();AC.resume();const aud=$('#mode').value=='a',cs=aud?new MediaStream():cv.captureStream(+$('#fps').value);dest.stream.getAudioTracks().forEach(t=>cs.addTrack(t));
+const mt=(aud?['audio/webm;codecs=opus','audio/webm']:['video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm']).find(m=>MediaRecorder.isTypeSupported(m));
+const ch=[];mrec=new MediaRecorder(cs,{mimeType:mt,videoBitsPerSecond:$('#br').value*1e6});mrec.ondataavailable=e=>ch.push(e.data);
+mrec.onstop=()=>{blobOut=new Blob(ch,{type:mt});const ext=mt.includes('mp4')?'mp4':'webm';dl(blobOut,'edited.'+(aud?'audio.':'')+ext);$('#st').textContent='✅ Export ho gaya';$('#shr').style.display='';$('#shr').onclick=()=>{const f=new File([blobOut],'edited.'+ext,{type:mt});navigator.canShare&&navigator.canShare({files:[f]})?navigator.share({files:[f]}):alert('Is device par share support nahi, file download ho chuki hai')}};
+exporting=true;$('#st').textContent='⏺ Recording... (poora video chalega)';seek(0);mrec.start();play()};
+function finish(){exporting=false;mrec.stop()}
+// drafts + theme
+$('#sv').onclick=()=>{try{localStorage.setItem('ved',JSON.stringify({texts:S.texts,caps:S.caps,ar:S.ar}));$('#st').textContent='Draft save (text/captions/ratio). Media dobara add karna hoga.'}catch{}};
+$('#ld').onclick=()=>{try{const d=JSON.parse(localStorage.getItem('ved'));if(d){Object.assign(S,d);commit()}}catch{}};
+$('#th').onclick=()=>{const r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark'?'light':'dark'};
+size();tick();
+</script></body></html>
