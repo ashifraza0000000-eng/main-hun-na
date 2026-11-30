@@ -4,195 +4,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Main Hun Na | AI Video Studio</title>
+<title>Main Hun Na | Video Studio</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0b0b12;--card:#14141f;--card2:#1b1b29;--line:#29293b;--text:#f5f5fa;--muted:#9696aa;--purple:#8265ff;--blue:#4d9bff}
-body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif}
-button{cursor:pointer;font:inherit}
-.app{min-height:100vh}
-.sidebar{display:none}
-main{padding:20px 16px 100px;max-width:1400px;margin:auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
-.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800}
-.logo-icon{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#9478ff,#4c60ff);display:grid;place-items:center}
-.logo-icon span{font-size:18px}
-.menu-btn{background:var(--card2);border:1px solid var(--line);color:white;border-radius:12px;padding:10px 13px}
-.hero{padding:25px 20px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at top right,#302459 0%,transparent 55%),linear-gradient(145deg,#181526,#101019);margin-bottom:25px}
-.tag{display:inline-block;border:1px solid #51417d;color:#c5b8ff;padding:6px 10px;border-radius:30px;font-size:12px;margin-bottom:14px}
-.hero h1{font-size:32px;line-height:1.2;letter-spacing:-1px;margin-bottom:12px}
-.hero h1 em{font-style:normal;color:#a994ff}
-.hero p{color:var(--muted);font-size:14px;line-height:1.6}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:700}
-.primary{background:linear-gradient(135deg,#8c70ff,#6354e9);color:white}
-.secondary{background:#242438;color:white;border:1px solid #37374d}
-.upload{border:1px dashed #6354e9;background:#191629;border-radius:18px;padding:22px;text-align:center;margin:20px 0}
-.upload .icon{font-size:30px;margin-bottom:10px}
-.upload h3{font-size:16px;margin-bottom:7px}
-.upload p{color:var(--muted);font-size:12px}
-.upload input{display:none}
-.file-btn{display:inline-block;margin-top:15px;padding:11px 18px;background:#6d5af5;border-radius:12px;font-weight:700}
-.section{margin-top:30px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.section-head h2{font-size:20px}
-.section-head small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tool{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:132px;transition:.2s}
-.tool:active{transform:scale(.98)}
-.tool-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:12px;background:linear-gradient(135deg,#292448,#20253c)}
-.tool h3{font-size:14px;margin-bottom:6px}
-.tool p{font-size:11px;color:var(--muted);line-height:1.5}
-.tool .status{font-size:10px;color:#a99bff;margin-top:10px}
-.project{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:17px}
-.project p{color:var(--muted);font-size:13px;margin-top:7px}
-.price-grid{display:grid;grid-template-columns:1fr;gap:12px}
-.price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.price h3{font-size:18px}
-.price .amount{font-size:30px;font-weight:800;margin:14px 0}
-.price p{color:var(--muted);font-size:13px}
-.price ul{list-style:none;margin-top:20px}
-.price li{font-size:13px;margin:12px 0;color:#dedee9}
-.price li:before{content:"✓ ";color:#9b85ff}
-footer{margin-top:35px;padding:25px 10px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-.mobile-nav{position:fixed;bottom:0;left:0;right:0;background:#11111b;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 5px env(safe-area-inset-bottom,10px);z-index:10}
-.mobile-nav button{background:none;border:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.mobile-nav button span{font-size:19px}
-.mobile-nav button.active{color:#a995ff}
-.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:20}
-.overlay.show{display:block}
-.drawer{background:#14141f;width:270px;max-width:85%;height:100%;padding:22px;overflow:auto;border-right:1px solid var(--line)}
-.drawer button{display:block;width:100%;text-align:left;padding:13px;margin-top:9px;background:#1d1d2a;color:white;border:1px solid var(--line);border-radius:12px}
-.drawer .close{background:#29293b;margin-bottom:15px}
-#fileInfo{color:#c5b8ff;margin-top:12px;font-size:13px;word-break:break-word}
-.notice{border:1px solid #3c345e;background:#181527;border-radius:13px;padding:13px;margin-top:15px;font-size:12px;color:#c4b7ff;line-height:1.5}
-@media(min-width:700px){
- main{padding:32px 28px 40px}
- .hero{padding:40px}
- .hero h1{font-size:48px}
- .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
- .price-grid{grid-template-columns:1fr 1fr}
- .upload{padding:35px}
- .mobile-nav{display:none}
- .menu-btn{display:none}
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090a10;color:#f5f5fa;
+  font-family:Arial,sans-serif
+}
+header{
+  padding:18px;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #252536
+}
+.logo{font-size:20px;font-weight:bold}
+.logo span{color:#9b7aff}
+button{
+  border:0;border-radius:12px;padding:13px 18px;
+  color:white;background:#7352f5;font-weight:bold;
+  cursor:pointer
+}
+.secondary{background:#252438}
+main{max-width:900px;margin:auto;padding:20px}
+.hero{
+  background:linear-gradient(135deg,#24174b,#11121d);
+  border:1px solid #393052;border-radius:20px;padding:25px
+}
+h1{font-size:32px;margin:12px 0}
+p{color:#aaa}
+.upload{
+  margin-top:22px;border:2px dashed #7257df;
+  border-radius:18px;padding:28px;text-align:center;
+  background:#171426
+}
+input[type=file]{display:none}
+video{
+  width:100%;max-height:400px;background:#000;
+  border-radius:14px;margin-top:18px
+}
+.panel{
+  background:#15151f;border:1px solid #30303d;
+  border-radius:16px;padding:18px;margin-top:20px
+}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1}
+label{display:block;margin:14px 0 8px}
+input[type=range]{width:100%}
+.toolgrid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;margin-top:15px
+}
+.tool{
+  background:#191923;border:1px solid #333344;
+  padding:18px;border-radius:15px
+}
+.tool h3{margin-top:0}
+footer{text-align:center;color:#777;padding:25px}
+@media(max-width:500px){
+ h1{font-size:27px}
+ main{padding:14px}
+ .toolgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<div class="app">
-<main>
-<header class="topbar">
-<div class="logo"><div class="logo-icon"><span>✦</span></div>Main Hun Na</div>
-<button class="menu-btn" onclick="openMenu()">☰</button>
+
+<header>
+  <div class="logo">✦ Main Hun <span>Na</span></div>
+  <button class="secondary" onclick="alert('Welcome to your studio!')">Studio</button>
 </header>
 
-<section class="hero">
-<div class="tag">✦ AI VIDEO CREATION STUDIO</div>
-<h1>Your video.<br>Your style.<br><em>Your studio.</em></h1>
-<p>Create, edit and transform videos with a unified creative workspace.</p>
-<div class="actions">
-<button class="btn primary" onclick="document.getElementById('videoFile').click()">＋ Start creating</button>
-<button class="btn secondary" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore tools ↓</button>
-</div>
-</section>
+<main>
+  <section class="hero">
+    <p>✦ AI VIDEO CREATION STUDIO</p>
+    <h1>Your video.<br>Your style.<br>
+      <span style="color:#a58bff">Your studio.</span>
+    </h1>
+    <p>Upload, preview and manage your video
+       in one creative workspace.</p>
+    <button onclick="document.getElementById('file').click()">
+      + Start creating
+    </button>
+  </section>
 
-<section class="upload" id="upload">
-<div class="icon">🎬</div>
-<h3>Upload your video or audio</h3>
-<p>Choose a file from your device to begin</p>
-<label class="file-btn" for="videoFile">Choose file</label>
-<input type="file" id="videoFile" accept="video/*,audio/*">
-<div id="fileInfo"></div>
-</section>
+  <section class="upload">
+    <h2>🎬 Upload video</h2>
+    <p>Select a video file from your device</p>
+    <label for="file">
+      <button onclick="document.getElementById('file').click()">
+        Choose file
+      </button>
+    </label>
+    <input id="file" type="file" accept="video/*">
+    <div id="filename" style="margin-top:10px"></div>
+    <video id="video" controls playsinline hidden></video>
+  </section>
 
-<section class="section" id="tools">
-<div class="section-head"><h2>Creative tools</h2><small>Explore workspace</small></div>
-<div class="grid">
-<div class="tool" onclick="selectTool('Video Editor')"><div class="tool-icon">🎞️</div><h3>Video Editor</h3><p>Video editing workspace</p><div class="status">Workspace preview</div></div>
-<div class="tool" onclick="selectTool('Word Cut')"><div class="tool-icon">✂️</div><h3>Word Cut</h3><p>Explore speech-based editing</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('AI Captions')"><div class="tool-icon">💬</div><h3>AI Captions</h3><p>Automatic subtitle workflow</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('Auto VFX')"><div class="tool-icon">✨</div><h3>Auto VFX</h3><p>Visual effects workflow</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('Transitions')"><div class="tool-icon">🔀</div><h3>Transitions</h3><p>Scene transition presets</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('Text Animation')"><div class="tool-icon">🔠</div><h3>Text Animation</h3><p>Animated typography</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('AI B-Roll')"><div class="tool-icon">🖼️</div><h3>AI B-Roll</h3><p>Visual scene workflow</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('Sound Effects')"><div class="tool-icon">🔊</div><h3>Sound Effects</h3><p>Sound design library</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('AI Avatar Studio')"><div class="tool-icon">👤</div><h3>AI Avatar Studio</h3><p>Talking avatar workflow</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('AI Voiceover')"><div class="tool-icon">🎙️</div><h3>AI Voiceover</h3><p>Speech generation workflow</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('Thumbnail Studio')"><div class="tool-icon">🎨</div><h3>Thumbnail Studio</h3><p>Thumbnail design workspace</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('SRT Export')"><div class="tool-icon">📄</div><h3>SRT Export</h3><p>Subtitle file workflow</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('Smart Resize')"><div class="tool-icon">📱</div><h3>Smart Resize</h3><p>Social video formats</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('Audio Cleanup')"><div class="tool-icon">🎧</div><h3>Audio Cleanup</h3><p>Audio enhancement</p><div class="status">Coming soon</div></div>
-<div class="tool" onclick="selectTool('Media Library')"><div class="tool-icon">📚</div><h3>Media Library</h3><p>Assets and templates</p><div class="status">Coming soon</div></div>
-</div>
-</section>
+  <section class="panel">
+    <h2>Video controls</h2>
+    <div class="row">
+      <button onclick="playVideo()">▶ Play</button>
+      <button class="secondary" onclick="pauseVideo()">⏸ Pause</button>
+    </div>
 
-<section class="section" id="templates">
-<div class="section-head"><h2>Video styles</h2><small>Creative inspiration</small></div>
-<div class="grid">
-<div class="tool"><div class="tool-icon">👻</div><h3>Horror</h3><p>Mystery and suspense</p></div>
-<div class="tool"><div class="tool-icon">🎥</div><h3>Cinematic</h3><p>Film-inspired visuals</p></div>
-<div class="tool"><div class="tool-icon">🌿</div><h3>Nature</h3><p>Natural storytelling</p></div>
-<div class="tool"><div class="tool-icon">📹</div><h3>Vlog</h3><p>Everyday storytelling</p></div>
-<div class="tool"><div class="tool-icon">📖</div><h3>Educational</h3><p>Learning and explainers</p></div>
-<div class="tool"><div class="tool-icon">🕯️</div><h3>Devotional</h3><p>Spiritual storytelling</p></div>
-</div>
-</section>
+    <label>Seek video</label>
+    <input type="range" id="seek" min="0" max="100"
+      value="0" step="0.1">
 
-<section class="section" id="projects">
-<div class="section-head"><h2>My projects</h2></div>
-<div class="project"><strong>Your workspace starts here</strong><p>Projects will appear here as project-saving features are implemented.</p></div>
-</section>
+    <p id="time">00:00 / 00:00</p>
+  </section>
 
-<section class="section" id="pricing">
-<div class="section-head"><h2>Membership plans</h2></div>
-<div class="price-grid">
-<div class="price"><h3>Monthly</h3><div class="amount">₹500 <small style="font-size:14px;color:var(--muted)">/ month</small></div><p>Monthly membership concept</p><ul><li>Planned tool access</li><li>Planned creative workspace</li><li>Planned export features</li></ul></div>
-<div class="price"><h3>Yearly</h3><div class="amount">₹5,500 <small style="font-size:14px;color:var(--muted)">/ year</small></div><p>Annual membership concept</p><ul><li>Planned tool access</li><li>Planned creative workspace</li><li>Planned export features</li></ul></div>
-</div>
-<div class="notice">Pricing is a design preview only. Payments and membership access are not enabled.</div>
-</section>
-
-<footer>
-<div class="logo" style="justify-content:center;margin-bottom:10px">✦ Main Hun Na</div>
-A creative video studio concept.<br>Tools marked coming soon are not yet functional.
-</footer>
+  <section class="panel">
+    <h2>Creative tools</h2>
+    <div class="toolgrid">
+      <div class="tool">
+        <h3>🎞 Video Editor</h3>
+        <p>Preview and control your uploaded video.</p>
+      </div>
+      <div class="tool">
+        <h3>✂ Word Cut</h3>
+        <p>Speech-based editing workspace.</p>
+        <small>Coming soon</small>
+      </div>
+      <div class="tool">
+        <h3>✨ AI Effects</h3>
+        <p>AI-powered visual effects workspace.</p>
+        <small>Coming soon</small>
+      </div>
+      <div class="tool">
+        <h3>🎨 Styles</h3>
+        <p>Explore creative video styles.</p>
+        <small>Coming soon</small>
+      </div>
+      <div class="tool">
+        <h3>📝 Captions</h3>
+        <p>Subtitle editing workspace.</p>
+        <small>Coming soon</small>
+      </div>
+      <div class="tool">
+        <h3>📁 Projects</h3>
+        <p>Your video projects workspace.</p>
+        <small>Coming soon</small>
+      </div>
+    </div>
+  </section>
 </main>
 
-<nav class="mobile-nav">
-<button class="active" onclick="go('upload')"><span>⌂</span>Home</button>
-<button onclick="go('tools')"><span>✦</span>Tools</button>
-<button onclick="go('templates')"><span>▧</span>Styles</button>
-<button onclick="go('projects')"><span>▣</span>Projects</button>
-</nav>
+<footer>Main Hun Na · Video Studio</footer>
 
-<div class="overlay" id="overlay" onclick="closeMenu()">
-<div class="drawer" onclick="event.stopPropagation()">
-<button class="close" onclick="closeMenu()">✕ Close menu</button>
-<div class="logo" style="margin-bottom:20px">✦ Main Hun Na</div>
-<button onclick="go('upload')">⌂ Home</button>
-<button onclick="go('tools')">✦ Creative Tools</button>
-<button onclick="go('templates')">▧ Video Styles</button>
-<button onclick="go('projects')">▣ My Projects</button>
-<button onclick="go('pricing')">♧ Membership</button>
-</div>
-</div>
-</div>
 <script>
-const input=document.getElementById('videoFile');
-input.addEventListener('change',function(){
-const f=this.files[0];
-document.getElementById('fileInfo').textContent=f?'Selected: '+f.name+' ('+(f.size/1024/1024).toFixed(2)+' MB)':'';
-});
-function go(id){
-document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
-closeMenu();
+const fileInput=document.getElementById('file');
+const video=document.getElementById('video');
+const seek=document.getElementById('seek');
+const timeLabel=document.getElementById('time');
+const filename=document.getElementById('filename');
+let videoURL=null;
+
+function formatTime(seconds){
+  if(!Number.isFinite(seconds))return "00:00";
+  const m=Math.floor(seconds/60);
+  const s=Math.floor(seconds%60);
+  return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
-function openMenu(){document.getElementById('overlay').classList.add('show')}
-function closeMenu(){document.getElementById('overlay').classList.remove('show')}
-function selectTool(name){
-alert(name+' is part of the planned Main Hun Na workspace. This tool is not functional yet.');
+
+fileInput.addEventListener('change',()=>{
+  const file=fileInput.files[0];
+  if(!file)return;
+
+  if(videoURL)URL.revokeObjectURL(videoURL);
+  videoURL=URL.createObjectURL(file);
+
+  video.src=videoURL;
+  video.hidden=false;
+  video.load();
+  filename.textContent="Selected: "+file.name;
+});
+
+video.addEventListener('loadedmetadata',()=>{
+  seek.max=video.duration;
+  seek.value=0;
+  updateTime();
+});
+
+video.addEventListener('timeupdate',()=>{
+  seek.value=video.currentTime;
+  updateTime();
+});
+
+seek.addEventListener('input',()=>{
+  video.currentTime=Number(seek.value);
+  updateTime();
+});
+
+function updateTime(){
+  timeLabel.textContent=
+    formatTime(video.currentTime)+" / "+
+    formatTime(video.duration);
+}
+
+function playVideo(){
+  if(video.src)video.play();
+  else alert("Please upload a video first.");
+}
+
+function pauseVideo(){
+  video.pause();
 }
 </script>
 </body>
-  </html>
-  
+</html>
